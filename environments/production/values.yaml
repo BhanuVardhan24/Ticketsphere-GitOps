@@ -3,10 +3,10 @@ environment: production
 replicaCount: 2
 
 image:
-  digest: sha256:f980e1b61da4ad49daf8f40a46bcc5755a0bd53119bc785f284800ee6f528208
+  digest: sha256:78be87f84e035a1143699c763127495dd777f600f79e706e399989dab0fc8125
 
 application:
-  version: "v1.0.1"
+  version: "v1.0.2"
 
   serviceDate: "2026-12-12"
 
