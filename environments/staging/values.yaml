@@ -1,0 +1,25 @@
+environment: staging
+
+replicaCount: 1
+
+image:
+  digest: sha256:53f98f0760a6fe282987f3604352e61e319dfd4bdca86c130bfedcfbc1ce0a0e
+
+application:
+  version: "v1.0.0"
+
+  serviceDate: "2026-12-12"
+
+  cookieSecure: "false"
+
+ingress:
+  enabled: false
+
+autoscaling:
+  enabled: false
+
+pdb:
+  enabled: false
+
+stagingData:
+  enabled: true

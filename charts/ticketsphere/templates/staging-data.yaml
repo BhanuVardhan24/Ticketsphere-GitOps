@@ -1,0 +1,178 @@
+{{- if .Values.stagingData.enabled }}
+
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: staging-schema
+
+data:
+  001-init.sql: |
+{{ .Files.Get "schema/001-init.sql" | indent 4 }}
+
+  002-accounts-payments.sql: |
+{{ .Files.Get "schema/002-accounts-payments.sql" | indent 4 }}
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: staging-postgres
+
+spec:
+  replicas: 1
+
+  strategy:
+    type: Recreate
+
+  selector:
+    matchLabels:
+      app: staging-postgres
+
+  template:
+    metadata:
+      labels:
+        app: staging-postgres
+
+    spec:
+      automountServiceAccountToken: false
+
+      containers:
+        - name: postgres
+
+          image: postgres:17-alpine
+
+          env:
+            - name: POSTGRES_DB
+              value: ticketsphere
+
+            - name: POSTGRES_USER
+              value: ticketsphere
+
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: ticketsphere-runtime
+                  key: POSTGRES_PASSWORD
+
+          ports:
+            - containerPort: 5432
+
+          readinessProbe:
+            exec:
+              command:
+                - pg_isready
+                - -U
+                - ticketsphere
+                - -d
+                - ticketsphere
+
+            periodSeconds: 5
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+
+            limits:
+              cpu: 500m
+              memory: 512Mi
+
+          volumeMounts:
+            - name: schema
+              mountPath: /docker-entrypoint-initdb.d
+
+            - name: data
+              mountPath: /var/lib/postgresql/data
+
+      volumes:
+        - name: schema
+          configMap:
+            name: staging-schema
+
+        - name: data
+          emptyDir: {}
+
+---
+
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: staging-postgres
+
+spec:
+  selector:
+    app: staging-postgres
+
+  ports:
+    - port: 5432
+      targetPort: 5432
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: staging-redis
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: staging-redis
+
+  template:
+    metadata:
+      labels:
+        app: staging-redis
+
+    spec:
+      automountServiceAccountToken: false
+
+      containers:
+        - name: redis
+
+          image: redis:7-alpine
+
+          ports:
+            - containerPort: 6379
+
+          readinessProbe:
+            exec:
+              command:
+                - redis-cli
+                - ping
+
+            periodSeconds: 5
+
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+
+            limits:
+              cpu: 250m
+              memory: 256Mi
+
+---
+
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: staging-redis
+
+spec:
+  selector:
+    app: staging-redis
+
+  ports:
+    - port: 6379
+      targetPort: 6379
+
+{{- end }}
