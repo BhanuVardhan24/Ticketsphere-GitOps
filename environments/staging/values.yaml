@@ -29,7 +29,7 @@ asyncPayments:
 
   dispatcherReplicas: 1
 
-  workerReplicas: 1
+  workerReplicas: 0
 
   paymentDelaySeconds: 3
 
