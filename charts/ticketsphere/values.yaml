@@ -67,3 +67,33 @@ asyncPayments:
   reservationSeconds: 300
 
   queueUrl: ""
+
+  bookingServices:
+  enabled: false
+
+  databasePoolMax: 3
+
+  services:
+    movie:
+      path: movies
+      replicas: 2
+      minReplicas: 2
+      maxReplicas: 6
+      disabled: false
+      digest: ""
+
+    train:
+      path: trains
+      replicas: 2
+      minReplicas: 2
+      maxReplicas: 4
+      disabled: false
+      digest: ""
+
+    bus:
+      path: buses
+      replicas: 2
+      minReplicas: 2
+      maxReplicas: 4
+      disabled: false
+      digest: ""
