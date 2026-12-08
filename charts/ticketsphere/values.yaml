@@ -1,0 +1,56 @@
+environment: staging
+
+replicaCount: 1
+
+image:
+  repository: 453508536779.dkr.ecr.ap-south-1.amazonaws.com/ticketsphere/api
+
+  digest: sha256:53f98f0760a6fe282987f3604352e61e319dfd4bdca86c130bfedcfbc1ce0a0e
+
+  pullPolicy: IfNotPresent
+
+application:
+  version: "v1.0.0"
+
+  serviceDate: "2026-12-12"
+
+  cookieSecure: "false"
+
+serviceAccount:
+  name: ticketsphere-api
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+runtimeSecret:
+  name: ticketsphere-runtime
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+ingress:
+  enabled: false
+
+  inboundCidrs: ""
+
+autoscaling:
+  enabled: false
+
+  minReplicas: 2
+  maxReplicas: 4
+
+  targetCPUUtilizationPercentage: 65
+
+pdb:
+  enabled: false
+
+stagingData:
+  enabled: false
