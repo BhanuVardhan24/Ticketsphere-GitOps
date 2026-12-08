@@ -1,0 +1,47 @@
+environment: production
+
+replicaCount: 2
+
+image:
+  digest: sha256:53f98f0760a6fe282987f3604352e61e319dfd4bdca86c130bfedcfbc1ce0a0e
+
+application:
+  version: "v1.0.0"
+
+  serviceDate: "2026-12-12"
+
+  cookieSecure: "false"
+
+serviceAccount:
+  name: ticketsphere-api
+
+runtimeSecret:
+  name: ticketsphere-runtime
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+ingress:
+  enabled: true
+
+  inboundCidrs: "0.0.0.0/0"
+
+autoscaling:
+  enabled: true
+
+  minReplicas: 2
+  maxReplicas: 4
+
+  targetCPUUtilizationPercentage: 65
+
+pdb:
+  enabled: true
+
+stagingData:
+  enabled: false
