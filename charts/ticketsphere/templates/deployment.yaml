@@ -82,6 +82,12 @@ spec:
             - name: ASYNC_PAYMENTS
               value: {{ .Values.asyncPayments.enabled | quote }}
 
+            - name: SERVICE_MODE
+              value: {{ ternary "web" "all" .Values.bookingServices.enabled | quote }}
+
+            - name: DB_POOL_MAX
+              value: {{ .Values.bookingServices.databasePoolMax | quote }}
+
             - name: RESERVATION_SECONDS
               value: {{ .Values.asyncPayments.reservationSeconds | quote }}
 

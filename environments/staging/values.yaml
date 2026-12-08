@@ -3,17 +3,18 @@ environment: staging
 replicaCount: 1
 
 image:
-  digest: sha256:c640697340db484d06c937fadd4f95b2673727677855016a0764f1df8c17e839
+  digest: sha256:b0a97a756b1c4d5152ad923487601d68b7eca3d8b4f8bd43a3941876ba73e2e8
 
 application:
-  version: "v1.0.2"
+  version: "v1.2.0"
 
   serviceDate: "2026-12-12"
 
   cookieSecure: "false"
 
 ingress:
-  enabled: false
+  enabled: true
+  inboundCidrs: "65.0.49.0/32"
 
 autoscaling:
   enabled: false
@@ -36,3 +37,22 @@ asyncPayments:
   reservationSeconds: 300
 
   queueUrl: "https://sqs.ap-south-1.amazonaws.com/453508536779/ticketsphere-staging-payments"
+
+
+bookingServices:
+  enabled: true
+
+  databasePoolMax: 3
+
+  services:
+    movie:
+      replicas: 1
+      disabled: false
+
+    train:
+      replicas: 1
+      disabled: false
+
+    bus:
+      replicas: 1
+      disabled: false

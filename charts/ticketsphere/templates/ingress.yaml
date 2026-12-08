@@ -13,7 +13,7 @@ metadata:
 
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
 
-    alb.ingress.kubernetes.io/inbound-cidrs: {{ required "Set ingress.inboundCidrs" .Values.ingress.inboundCidrs | quote }}
+    alb.ingress.kubernetes.io/inbound-cidrs: {{ required "Set inbound CIDRs" .Values.ingress.inboundCidrs | quote }}
 
     alb.ingress.kubernetes.io/healthcheck-path: /readyz
 
@@ -39,7 +39,28 @@ spec:
   rules:
     - http:
         paths:
+
+          {{- if .Values.bookingServices.enabled }}
+
+          {{- range $name, $config := .Values.bookingServices.services }}
+
+          - path: /api/{{ $config.path }}
+
+            pathType: Prefix
+
+            backend:
+              service:
+                name: {{ $.Release.Name }}-{{ $name }}
+
+                port:
+                  number: 80
+
+          {{- end }}
+
+          {{- end }}
+
           - path: /
+
             pathType: Prefix
 
             backend:
