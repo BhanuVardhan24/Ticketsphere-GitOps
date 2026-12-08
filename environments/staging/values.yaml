@@ -3,10 +3,10 @@ environment: staging
 replicaCount: 1
 
 image:
-  digest: sha256:53f98f0760a6fe282987f3604352e61e319dfd4bdca86c130bfedcfbc1ce0a0e
+  digest: sha256:78be87f84e035a1143699c763127495dd777f600f79e706e399989dab0fc8125
 
 application:
-  version: "v1.0.0"
+  version: "v1.0.2"
 
   serviceDate: "2026-12-12"
 
