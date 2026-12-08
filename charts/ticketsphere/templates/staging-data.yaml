@@ -16,6 +16,9 @@ data:
   003-booking-history.sql: |
 {{ .Files.Get "schema/003-booking-history.sql" | indent 4 }}
 
+  004-async-payments.sql: |
+{{ .Files.Get "schema/004-async-payments.sql" | indent 4 }}
+
 ---
 
 apiVersion: apps/v1

@@ -3,7 +3,7 @@ environment: staging
 replicaCount: 1
 
 image:
-  digest: sha256:78be87f84e035a1143699c763127495dd777f600f79e706e399989dab0fc8125
+  digest: sha256:c640697340db484d06c937fadd4f95b2673727677855016a0764f1df8c17e839
 
 application:
   version: "v1.0.2"
@@ -23,3 +23,16 @@ pdb:
 
 stagingData:
   enabled: true
+
+asyncPayments:
+  enabled: true
+
+  dispatcherReplicas: 1
+
+  workerReplicas: 1
+
+  paymentDelaySeconds: 3
+
+  reservationSeconds: 300
+
+  queueUrl: "https://sqs.ap-south-1.amazonaws.com/453508536779/ticketsphere-staging-payments"
