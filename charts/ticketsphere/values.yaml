@@ -54,3 +54,16 @@ pdb:
 
 stagingData:
   enabled: false
+
+asyncPayments:
+  enabled: false
+
+  dispatcherReplicas: 1
+
+  workerReplicas: 1
+
+  paymentDelaySeconds: 2
+
+  reservationSeconds: 300
+
+  queueUrl: ""

@@ -79,6 +79,12 @@ spec:
             - name: SERVICE_DATE
               value: {{ .Values.application.serviceDate | quote }}
 
+            - name: ASYNC_PAYMENTS
+              value: {{ .Values.asyncPayments.enabled | quote }}
+
+            - name: RESERVATION_SECONDS
+              value: {{ .Values.asyncPayments.reservationSeconds | quote }}
+
             - name: COOKIE_SECURE
               value: {{ .Values.application.cookieSecure | quote }}
 
