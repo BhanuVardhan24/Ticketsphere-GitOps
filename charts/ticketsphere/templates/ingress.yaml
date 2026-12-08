@@ -13,7 +13,7 @@ metadata:
 
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
 
-    alb.ingress.kubernetes.io/inbound-cidrs: {{ required "Set inbound CIDRs" .Values.ingress.inboundCidrs | quote }}
+    alb.ingress.kubernetes.io/inbound-cidrs: {{ required "Set ingress.inboundCidrs" .Values.ingress.inboundCidrs | quote }}
 
     alb.ingress.kubernetes.io/healthcheck-path: /readyz
 
@@ -42,25 +42,39 @@ spec:
 
           {{- if .Values.bookingServices.enabled }}
 
-          {{- range $name, $config := .Values.bookingServices.services }}
-
-          - path: /api/{{ $config.path }}
-
+          - path: /api/movies
             pathType: Prefix
 
             backend:
               service:
-                name: {{ $.Release.Name }}-{{ $name }}
+                name: {{ .Release.Name }}-movie
+
+                port:
+                  number: 80
+
+          - path: /api/trains
+            pathType: Prefix
+
+            backend:
+              service:
+                name: {{ .Release.Name }}-train
+
+                port:
+                  number: 80
+
+          - path: /api/buses
+            pathType: Prefix
+
+            backend:
+              service:
+                name: {{ .Release.Name }}-bus
 
                 port:
                   number: 80
 
           {{- end }}
 
-          {{- end }}
-
           - path: /
-
             pathType: Prefix
 
             backend:
@@ -68,6 +82,6 @@ spec:
                 name: {{ .Release.Name }}
 
                 port:
-                  number: {{ .Values.service.port }}
+                  number: 80
 
 {{- end }}

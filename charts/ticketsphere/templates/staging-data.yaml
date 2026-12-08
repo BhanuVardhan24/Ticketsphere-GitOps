@@ -58,6 +58,7 @@ spec:
               value: ticketsphere
 
             - name: POSTGRES_PASSWORD
+
               valueFrom:
                 secretKeyRef:
                   name: ticketsphere-runtime
@@ -95,10 +96,12 @@ spec:
 
       volumes:
         - name: schema
+
           configMap:
             name: staging-schema
 
         - name: data
+
           emptyDir: {}
 
 ---
