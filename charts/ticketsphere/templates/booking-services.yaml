@@ -15,7 +15,6 @@ metadata:
     environment: {{ $.Values.environment }}
 
 spec:
-
   {{- if not $.Values.autoscaling.enabled }}
   replicas: {{ $config.replicas }}
   {{- end }}
@@ -67,7 +66,7 @@ spec:
 
           image: "{{ $.Values.image.repository }}@{{ default $.Values.image.digest $config.digest }}"
 
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: {{ $.Values.image.pullPolicy }}
 
           ports:
             - name: http
@@ -151,6 +150,7 @@ spec:
 
           securityContext:
             runAsNonRoot: true
+
             runAsUser: 10001
 
             allowPrivilegeEscalation: false
@@ -168,6 +168,7 @@ metadata:
 
   labels:
     app.kubernetes.io/name: ticketsphere-{{ $name }}
+    app.kubernetes.io/instance: {{ $.Release.Name }}-{{ $name }}
 
 spec:
   type: ClusterIP

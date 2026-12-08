@@ -3,10 +3,14 @@ environment: production
 replicaCount: 2
 
 image:
+  repository: 453508536779.dkr.ecr.ap-south-1.amazonaws.com/ticketsphere/api
+
   digest: sha256:c640697340db484d06c937fadd4f95b2673727677855016a0764f1df8c17e839
 
+  pullPolicy: IfNotPresent
+
 application:
-  version: "v1.1.1"
+  version: "v1.1.0"
 
   serviceDate: "2026-12-12"
 
@@ -36,6 +40,7 @@ autoscaling:
   enabled: true
 
   minReplicas: 2
+
   maxReplicas: 4
 
   targetCPUUtilizationPercentage: 65
@@ -58,3 +63,8 @@ asyncPayments:
   reservationSeconds: 300
 
   queueUrl: "https://sqs.ap-south-1.amazonaws.com/453508536779/ticketsphere-payments"
+
+bookingServices:
+  enabled: false
+
+  databasePoolMax: 3

@@ -3,7 +3,11 @@ environment: staging
 replicaCount: 1
 
 image:
+  repository: 453508536779.dkr.ecr.ap-south-1.amazonaws.com/ticketsphere/api
+
   digest: sha256:b0a97a756b1c4d5152ad923487601d68b7eca3d8b4f8bd43a3941876ba73e2e8
+
+  pullPolicy: IfNotPresent
 
 application:
   version: "v1.2.0"
@@ -12,8 +16,24 @@ application:
 
   cookieSecure: "false"
 
+serviceAccount:
+  name: ticketsphere-api
+
+runtimeSecret:
+  name: ticketsphere-runtime
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
 ingress:
   enabled: true
+
   inboundCidrs: "65.0.49.0/32"
 
 autoscaling:
@@ -38,7 +58,6 @@ asyncPayments:
 
   queueUrl: "https://sqs.ap-south-1.amazonaws.com/453508536779/ticketsphere-staging-payments"
 
-
 bookingServices:
   enabled: true
 
@@ -46,13 +65,25 @@ bookingServices:
 
   services:
     movie:
+      path: movies
       replicas: 1
+      minReplicas: 1
+      maxReplicas: 3
       disabled: false
+      digest: ""
 
     train:
+      path: trains
       replicas: 1
+      minReplicas: 1
+      maxReplicas: 3
       disabled: false
+      digest: ""
 
     bus:
+      path: buses
       replicas: 1
+      minReplicas: 1
+      maxReplicas: 3
       disabled: false
+      digest: ""

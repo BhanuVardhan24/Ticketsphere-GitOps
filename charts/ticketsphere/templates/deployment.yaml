@@ -10,7 +10,6 @@ metadata:
     environment: {{ .Values.environment }}
 
 spec:
-
   {{- if not .Values.autoscaling.enabled }}
   replicas: {{ .Values.replicaCount }}
   {{- end }}
@@ -39,6 +38,7 @@ spec:
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/version: {{ .Values.application.version | quote }}
         environment: {{ .Values.environment }}
+        service: web
 
     spec:
       serviceAccountName: {{ .Values.serviceAccount.name }}
@@ -65,7 +65,9 @@ spec:
 
           ports:
             - name: http
+
               containerPort: {{ .Values.service.targetPort }}
+
               protocol: TCP
 
           envFrom:
@@ -79,23 +81,30 @@ spec:
             - name: SERVICE_DATE
               value: {{ .Values.application.serviceDate | quote }}
 
-            - name: ASYNC_PAYMENTS
-              value: {{ .Values.asyncPayments.enabled | quote }}
-
-            - name: SERVICE_MODE
-              value: {{ ternary "web" "all" .Values.bookingServices.enabled | quote }}
-
-            - name: DB_POOL_MAX
-              value: {{ .Values.bookingServices.databasePoolMax | quote }}
-
-            - name: RESERVATION_SECONDS
-              value: {{ .Values.asyncPayments.reservationSeconds | quote }}
-
             - name: COOKIE_SECURE
               value: {{ .Values.application.cookieSecure | quote }}
 
             - name: ENVIRONMENT
               value: {{ .Values.environment | quote }}
+
+            - name: ASYNC_PAYMENTS
+              value: {{ .Values.asyncPayments.enabled | quote }}
+
+            - name: RESERVATION_SECONDS
+              value: {{ .Values.asyncPayments.reservationSeconds | quote }}
+
+            {{- if .Values.bookingServices.enabled }}
+
+            - name: SERVICE_MODE
+              value: "web"
+
+            - name: SERVICE_DISABLED
+              value: "false"
+
+            - name: DB_POOL_MAX
+              value: {{ .Values.bookingServices.databasePoolMax | quote }}
+
+            {{- end }}
 
           startupProbe:
             httpGet:
@@ -129,6 +138,7 @@ spec:
 
           securityContext:
             runAsNonRoot: true
+
             runAsUser: 10001
 
             allowPrivilegeEscalation: false
