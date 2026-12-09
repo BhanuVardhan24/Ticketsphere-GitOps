@@ -5,7 +5,7 @@ replicaCount: 1
 image:
   repository: 453508536779.dkr.ecr.ap-south-1.amazonaws.com/ticketsphere/api
 
-  digest: sha256:b0a97a756b1c4d5152ad923487601d68b7eca3d8b4f8bd43a3941876ba73e2e8
+  digest: sha256:7246a83dad4de9ad2c7447d55866f0752beb6f0099e7da6ba91f9fa08b449454
 
   pullPolicy: IfNotPresent
 
@@ -32,7 +32,7 @@ resources:
     memory: 512Mi
 
 ingress:
-  enabled: false
+  enabled: true
 
   inboundCidrs: "0.0.0.0/0"
 
