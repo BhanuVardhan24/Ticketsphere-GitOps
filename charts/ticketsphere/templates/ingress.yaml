@@ -33,6 +33,9 @@ metadata:
 
     alb.ingress.kubernetes.io/tags: Project=TicketSphere,Environment=lab
 
+    alb.ingress.kubernetes.io/actions.deny-metrics: >-
+      {"type":"fixed-response","fixedResponseConfig":{"contentType":"text/plain","statusCode":"404","messageBody":"Not found"}}
+
 spec:
   ingressClassName: alb
 
@@ -44,43 +47,45 @@ spec:
 
           - path: /api/movies
             pathType: Prefix
-
             backend:
               service:
                 name: {{ .Release.Name }}-movie
-
                 port:
                   number: 80
 
           - path: /api/trains
             pathType: Prefix
-
             backend:
               service:
                 name: {{ .Release.Name }}-train
-
                 port:
                   number: 80
 
           - path: /api/buses
             pathType: Prefix
-
             backend:
               service:
                 name: {{ .Release.Name }}-bus
-
                 port:
                   number: 80
 
           {{- end }}
 
+          # Block public access to Prometheus metrics
+          - path: /metrics
+            pathType: Prefix
+            backend:
+              service:
+                name: deny-metrics
+                port:
+                  name: use-annotation
+
+          # Catch-all route
           - path: /
             pathType: Prefix
-
             backend:
               service:
                 name: {{ .Release.Name }}
-
                 port:
                   number: 80
 
