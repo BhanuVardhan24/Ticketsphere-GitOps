@@ -39,6 +39,8 @@ spec:
         app.kubernetes.io/version: {{ .Values.application.version | quote }}
         environment: {{ .Values.environment }}
         service: web
+        ticketsphere.io/metrics: "enabled"
+        ticketsphere.io/component: "web"
 
     spec:
       serviceAccountName: {{ .Values.serviceAccount.name }}
