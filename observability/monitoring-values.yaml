@@ -17,7 +17,7 @@ prometheus:
     storageSpec:
       volumeClaimTemplate:
         spec:
-          storageClassName: gp3
+          storageClassName: ticketsphere-gp3
           accessModes:
             - ReadWriteOnce
           resources:
@@ -30,7 +30,7 @@ grafana:
     type: ClusterIP
   persistence:
     enabled: true
-    storageClassName: gp3
+    storageClassName: ticketsphere-gp3
     size: 2Gi
   resources:
     requests:
