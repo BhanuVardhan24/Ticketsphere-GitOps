@@ -30,28 +30,24 @@ spec:
     - group: apps
       kind: Deployment
       name: ticketsphere-production
-
       jsonPointers:
         - /spec/replicas
 
     - group: apps
       kind: Deployment
       name: ticketsphere-production-movie
-
       jsonPointers:
         - /spec/replicas
 
     - group: apps
       kind: Deployment
       name: ticketsphere-production-train
-
       jsonPointers:
         - /spec/replicas
 
     - group: apps
       kind: Deployment
       name: ticketsphere-production-bus
-
       jsonPointers:
         - /spec/replicas
 
