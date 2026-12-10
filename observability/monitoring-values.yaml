@@ -26,21 +26,34 @@ prometheus:
 
 grafana:
   enabled: true
+  replicas: 1
+
+  deploymentStrategy:
+    type: Recreate
+
   service:
     type: ClusterIP
+
   persistence:
     enabled: true
     storageClassName: ticketsphere-gp3
     size: 2Gi
+
   resources:
     requests:
       cpu: 50m
       memory: 128Mi
     limits:
       memory: 384Mi
+
   grafana.ini:
+    database:
+      type: sqlite3
+      path: /var/lib/grafana/grafana-v2.db
+
     auth.anonymous:
       enabled: false
+
     users:
       allow_sign_up: false
 
