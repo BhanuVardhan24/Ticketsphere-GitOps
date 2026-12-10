@@ -6,7 +6,8 @@ metadata:
   annotations:
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/target-type: ip
-    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS":443}]'
+    alb.ingress.kubernetes.io/certificate-arn: "arn:aws:acm:ap-south-1:453508536779:certificate/d5c436d5-5a5c-4bea-866b-54bd5deb0137"
     alb.ingress.kubernetes.io/inbound-cidrs: "0.0.0.0/0"
     alb.ingress.kubernetes.io/healthcheck-path: /api/health
 spec:
