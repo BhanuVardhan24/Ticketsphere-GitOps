@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: {{ .Release.Name }}-http
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: {{ .Release.Name }}.availability
+      rules:
+        - alert: TicketSphereScrapeTargetDown
+          expr: up{namespace="{{ .Release.Namespace }}",component=~"web|movie|train|bus"} == 0
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Prometheus cannot scrape a TicketSphere HTTP pod"
+            description: "Inspect the target pod, metrics port, and /metrics response."

@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: {{ .Release.Name }}-http
+  labels:
+    release: monitoring
+spec:
+  selector:
+    matchLabels:
+      ticketsphere.io/metrics: "enabled"
+  podMetricsEndpoints:
+    - port: http
+      path: /metrics
+      interval: 30s
+      scrapeTimeout: 10s
+      relabelings:
+        - sourceLabels:
+            - __meta_kubernetes_pod_label_ticketsphere_io_component
+          targetLabel: component
