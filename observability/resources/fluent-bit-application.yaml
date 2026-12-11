@@ -13,7 +13,7 @@ spec:
         releaseName: fluent-bit
         valueFiles:
           - $values/observability/fluent-bit-values.yaml
-    - repoURL: YOUR_GITOPS_REPO_URL
+    - repoURL: https://github.com/BhanuVardhan24/Ticketsphere-GitOps.git
       targetRevision: main
       ref: values
   destination:
