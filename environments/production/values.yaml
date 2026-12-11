@@ -56,9 +56,9 @@ stagingData:
 asyncPayments:
   enabled: true
 
-  dispatcherReplicas: 1
+  dispatcherReplicas: 0
 
-  workerReplicas: 2
+  workerReplicas: 0
 
   paymentDelaySeconds: 2
 
