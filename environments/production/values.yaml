@@ -36,7 +36,7 @@ ingress:
   inboundCidrs: "0.0.0.0/0"
 
   fixed503:
-    enabled: true
+    enabled: false
 
 autoscaling:
   enabled: true
