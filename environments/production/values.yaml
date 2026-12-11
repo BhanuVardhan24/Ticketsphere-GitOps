@@ -33,8 +33,10 @@ resources:
 
 ingress:
   enabled: true
-
   inboundCidrs: "0.0.0.0/0"
+
+  fixed503:
+    enabled: true
 
 autoscaling:
   enabled: true
