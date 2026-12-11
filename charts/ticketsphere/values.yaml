@@ -40,8 +40,10 @@ resources:
 
 ingress:
   enabled: false
-
   inboundCidrs: ""
+
+  fixed503:
+    enabled: false
 
 autoscaling:
   enabled: false

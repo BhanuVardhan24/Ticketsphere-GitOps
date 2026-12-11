@@ -1,3 +1,4 @@
+
 {{- if .Values.ingress.enabled }}
 
 apiVersion: networking.k8s.io/v1
@@ -7,30 +8,25 @@ metadata:
   name: {{ .Release.Name }}
 
   annotations:
+    {{- if .Values.ingress.fixed503.enabled }}
+    alb.ingress.kubernetes.io/actions.fixed-503: >-
+      {"type":"fixed-response","fixedResponseConfig":{"contentType":"text/plain","statusCode":"503","messageBody":"TicketSphere is temporarily unavailable. Please try again later."}}
+    {{- end }}
+
     alb.ingress.kubernetes.io/scheme: internet-facing
-
     alb.ingress.kubernetes.io/target-type: ip
-
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
-
     alb.ingress.kubernetes.io/inbound-cidrs: {{ required "Set ingress.inboundCidrs" .Values.ingress.inboundCidrs | quote }}
 
     alb.ingress.kubernetes.io/healthcheck-path: /readyz
-
     alb.ingress.kubernetes.io/healthcheck-port: traffic-port
-
     alb.ingress.kubernetes.io/healthcheck-interval-seconds: "15"
-
     alb.ingress.kubernetes.io/healthcheck-timeout-seconds: "6"
-
     alb.ingress.kubernetes.io/healthy-threshold-count: "2"
-
     alb.ingress.kubernetes.io/unhealthy-threshold-count: "3"
-
     alb.ingress.kubernetes.io/success-codes: "200"
 
     alb.ingress.kubernetes.io/target-group-attributes: deregistration_delay.timeout_seconds=30
-
     alb.ingress.kubernetes.io/tags: Project=TicketSphere,Environment=lab
 
     alb.ingress.kubernetes.io/actions.deny-metrics: >-
@@ -42,6 +38,17 @@ spec:
   rules:
     - http:
         paths:
+          {{- if .Values.ingress.fixed503.enabled }}
+
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: fixed-503
+                port:
+                  name: use-annotation
+
+          {{- else }}
 
           {{- if .Values.bookingServices.enabled }}
 
@@ -88,5 +95,7 @@ spec:
                 name: {{ .Release.Name }}
                 port:
                   number: 80
+
+          {{- end }}
 
 {{- end }}
