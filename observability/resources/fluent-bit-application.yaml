@@ -7,7 +7,7 @@ spec:
   project: default
   sources:
     - repoURL: https://fluent.github.io/helm-charts
-      chart: 	fluent-bi
+      chart: 	fluent-bit
       targetRevision: "0.59.0"
       helm:
         releaseName: fluent-bit
