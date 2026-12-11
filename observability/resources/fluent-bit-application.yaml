@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ticketsphere-fluent-bit
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://fluent.github.io/helm-charts
+      chart: 	fluent-bi
+      targetRevision: "0.59.0"
+      helm:
+        releaseName: fluent-bit
+        valueFiles:
+          - $values/observability/fluent-bit-values.yaml
+    - repoURL: YOUR_GITOPS_REPO_URL
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
