@@ -1,0 +1,60 @@
+{{- $cfg := .Values.webCanary | default dict }}
+{{- if $cfg.enabled }}
+{{- $name := printf "%s-web" .Release.Name }}
+{{- $deployment := include (print $.Template.BasePath "/deployment.yaml") . | fromYaml }}
+{{- $pod := deepCopy $deployment.spec.template }}
+{{- $_ := set $pod.metadata.labels "app.kubernetes.io/instance" $name }}
+{{- range $pod.spec.topologySpreadConstraints }}
+{{- $_ := set .labelSelector.matchLabels "app.kubernetes.io/instance" $name }}
+{{- end }}
+{{- $container := index $pod.spec.containers 0 }}
+{{- $_ := set $container "image" (printf "%s@%s" $.Values.image.repository $cfg.digest) }}
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: {{ $name }}
+spec:
+  replicas: 2
+  revisionHistoryLimit: 2
+  minReadySeconds: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ $name }}
+  template:
+    {{- toYaml $pod | nindent 4 }}
+  strategy:
+    canary:
+      stableService: {{ $name }}-stable
+      canaryService: {{ $name }}-canary
+      maxSurge: 1
+      maxUnavailable: 0
+      {{- if $cfg.routeTraffic }}
+      trafficRouting:
+        alb:
+          ingress: {{ .Release.Name }}
+          rootService: {{ $name }}-route
+          servicePort: {{ .Values.service.port }}
+      {{- end }}
+      steps:
+        - setWeight: 20
+        - pause: {}
+        - setWeight: 50
+        - pause: {}
+        - setWeight: 100
+{{- range $suffix := list "stable" "canary" }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}-{{ $suffix }}
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/instance: {{ $name }}
+  ports:
+    - name: http
+      port: {{ $.Values.service.port }}
+      targetPort: http
+      protocol: TCP
+{{- end }}
+{{- end }}

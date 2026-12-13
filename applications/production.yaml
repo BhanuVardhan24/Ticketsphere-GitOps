@@ -51,6 +51,25 @@ spec:
       jsonPointers:
         - /spec/replicas
 
+    - group: networking.k8s.io
+      kind: Ingress
+      name: ticketsphere-production
+      jsonPointers:
+        - /metadata/annotations/alb.ingress.kubernetes.io~1actions.ticketsphere-production-web-route
+        - /metadata/annotations/rollouts.argoproj.io~1managed-alb-actions
+
+    - group: ""
+      kind: Service
+      name: ticketsphere-production-web-stable
+      jsonPointers:
+        - /spec/selector/rollouts-pod-template-hash
+
+    - group: ""
+      kind: Service
+      name: ticketsphere-production-web-canary
+      jsonPointers:
+        - /spec/selector/rollouts-pod-template-hash
+
   syncPolicy:
     automated:
       enabled: true

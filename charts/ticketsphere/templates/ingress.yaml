@@ -87,15 +87,21 @@ spec:
                 port:
                   name: use-annotation
 
-          # Catch-all route
+          # Catch-all web route
           - path: /
             pathType: Prefix
             backend:
               service:
+                {{- if dig "routeTraffic" false (.Values.webCanary | default dict) }}
+                name: {{ .Release.Name }}-web-route
+                port:
+                  name: use-annotation
+                {{- else }}
                 name: {{ .Release.Name }}
                 port:
-                  number: 80
+                  number: {{ .Values.service.port }}
+                {{- end }}
 
-          {{- end }}
+{{- end }}
 
 {{- end }}
