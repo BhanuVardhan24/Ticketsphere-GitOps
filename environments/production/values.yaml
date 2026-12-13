@@ -5,7 +5,7 @@ replicaCount: 2
 webCanary:
   enabled: true
   routeTraffic: true
-  digest: sha256:7246a83dad4de9ad2c7447d55866f0752beb6f0099e7da6ba91f9fa08b449454
+  digest: sha256:e3e1fcd41198b6ba732e7d5d5ce8a91ba2180b713c68bd03539323cde9de223e
 
 image:
   repository: 453508536779.dkr.ecr.ap-south-1.amazonaws.com/ticketsphere/api
