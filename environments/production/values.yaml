@@ -4,7 +4,7 @@ replicaCount: 2
 
 webCanary:
   enabled: true
-  routeTraffic: false
+  routeTraffic: true
   digest: sha256:7246a83dad4de9ad2c7447d55866f0752beb6f0099e7da6ba91f9fa08b449454
 
 image:
