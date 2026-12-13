@@ -2,6 +2,11 @@ environment: production
 
 replicaCount: 2
 
+webCanary:
+  enabled: true
+  routeTraffic: false
+  digest: sha256:7246a83dad4de9ad2c7447d55866f0752beb6f0099e7da6ba91f9fa08b449454
+
 image:
   repository: 453508536779.dkr.ecr.ap-south-1.amazonaws.com/ticketsphere/api
 
